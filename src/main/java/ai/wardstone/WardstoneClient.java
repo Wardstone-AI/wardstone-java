@@ -146,6 +146,7 @@ public final class WardstoneClient {
             sslParams.setProtocols(new String[]{"TLSv1.2", "TLSv1.3"});
 
             this.httpClient = HttpClient.newBuilder()
+                    .version(HttpClient.Version.HTTP_1_1)
                     .followRedirects(HttpClient.Redirect.NEVER)
                     .connectTimeout(this.timeout)
                     .sslContext(sslContext)
